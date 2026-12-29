@@ -62,8 +62,8 @@ On a new account, answer **y** to everything except Jupyter if you don't need it
 | R environment source | Pixi environment |
 | Path to pixi project directory | `~/work/bin/pixi/R_4.5.0` |
 | Apptainer image | leave as is |
-| CPU cores | 8–16 (max 32) |
-| Memory (GB) | 32–64 (max 128) |
+| CPU cores | 8–16 (most CPU nodes have 32; a few have up to 96) |
+| Memory (GB) | 32–64 (most CPU nodes have ~115 GB; a few have up to 376 GB) |
 | Running time | `1d`, or `3d` for long analyses |
 | Partition | medium |
 
