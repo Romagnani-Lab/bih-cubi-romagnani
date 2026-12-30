@@ -51,7 +51,7 @@ link_to_work() {
 
 create_symlinks() {
     local name
-    for name in .cache .config .ipython .jupyter .local .ncbi .nv .nextflow ondemand .parallel; do
+    for name in .apptainer .cache .config .ipython .jupyter .local .ncbi .nv .nextflow ondemand .parallel; do
         link_to_work "$name"
     done
 
@@ -89,6 +89,8 @@ install_env() {
         echo "Keeping existing $dest/pixi.toml"
     else
         cp "$src/pixi.toml" "$src/pixi.lock" "$dest/"
+        # R_MAKEVARS_USER in the R env points at this; without it the activation breaks.
+        [ -f "$src/Makevars" ] && cp "$src/Makevars" "$dest/"
     fi
     echo "Installing $1 (this can take a while)..."
     pixi install --locked --manifest-path "$dest/pixi.toml" && echo "$1 ready at $dest"
@@ -113,7 +115,7 @@ step() { "$@" || err "$1 failed. Re-run the script to retry."; }
 
 ask "Move config/cache folders out of your home directory (recommended)?" && step create_symlinks
 ask "Install pixi (recommended)?"                                        && step install_pixi
-ask "Install the R 4.5.0 environment for RStudio (10-20 min)?"           && step install_env R_4.5.0
+ask "Install the R 4.4.3 environment for RStudio (10-20 min)?"           && step install_env R_4.4.3
 ask "Install the reticulate Python environment (Python from R)?"         && step install_env r-reticulate
 ask "Install the Jupyter single-cell environment (large; skip unless you use JupyterLab)?" && step install_env jupyter
 ask "Install or update the RStudio and Jupyter portal apps (recommended)?" && step install_ood_apps

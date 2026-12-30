@@ -1,0 +1,7 @@
+# Packages that request C++11 (e.g. glmGamPoi) cannot build against RcppArmadillo 15, which needs C++14.
+CXX11STD = -std=gnu++14
+# conda's R 4.4.3 leaves C++20 unset; GCC 13 supports it (arrow >= 26 requires it).
+CXX20 = $(CXX17)
+CXX20STD = -std=gnu++20
+CXX20FLAGS = $(CXX17FLAGS)
+CXX20PICFLAGS = -fpic

@@ -46,7 +46,7 @@ It asks before each step:
 
 - move cache and config folders out of your 1 GB home directory
 - install [pixi](https://pixi.sh), which manages the R and Python environments
-- install the R 4.5.0 environment for RStudio (10–20 min)
+- install the R 4.4.3 environment for RStudio (10–20 min)
 - install the reticulate Python environment (Python from R)
 - install the Jupyter single-cell environment (scanpy, scvelo; large, skip unless you use JupyterLab)
 - install the RStudio and Jupyter portal apps
@@ -60,7 +60,7 @@ On a new account, answer **y** to everything except Jupyter if you don't need it
 | Setting | Value |
 | --- | --- |
 | R environment source | Pixi environment |
-| Path to pixi project directory | `~/work/bin/pixi/R_4.5.0` |
+| Path to pixi project directory | `~/work/bin/pixi/R_4.4.3` |
 | Apptainer image | leave as is |
 | CPU cores | 8–16 (most CPU nodes have 32; a few have up to 96) |
 | Memory (GB) | 32–64 (most CPU nodes have ~115 GB; a few have up to 376 GB) |
@@ -69,10 +69,12 @@ On a new account, answer **y** to everything except Jupyter if you don't need it
 
 Click **Launch**, wait until it says *Running*, then **Connect to RStudio Server**. Smaller requests start sooner.
 
-Install conda packages from the RStudio terminal (Tools → Terminal → New Terminal):
+The environment ships R, compilers and system libraries. R packages build from source against
+them, so add anything that's missing with pixi, from the RStudio terminal (Tools → Terminal →
+New Terminal):
 
 ```sh
-pixi add --manifest-path ~/work/bin/pixi/R_4.5.0 r-ggplot2
+pixi add --manifest-path ~/work/bin/pixi/R_4.4.3 r-ggplot2
 ```
 
 GitHub and Bioconductor packages install from R as usual (`remotes::install_github()`, `BiocManager::install()`).
@@ -178,6 +180,12 @@ scp file.txt username_c@hpc-transfer-1.cubi.bihealth.org:~/work/
 **Setup script says `pixi install` failed.** Usually a network hiccup. Re-run the script.
 
 **`No space left on device` in your home directory.** Move large files to `~/work/` or `~/scratch/`.
+
+**`~/work` filling up.** Package caches grow without limit. `pixi clean cache --conda --repodata`
+is safe to run any time; installed environments keep their own copies. Check the rest with
+`du -sh ~/work/bin/.cache/* | sort -rh`, but leave `.cache/R` alone — that's the renv cache.
+To free an environment you've stopped using, `rm -rf ~/work/bin/pixi/<name>/.pixi`. Keep its
+`pixi.toml` and `pixi.lock` and `pixi install --locked` brings it back.
 
 ## 10. Help
 
